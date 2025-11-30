@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepali Character Recognition</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <i class="fas fa-language"></i>
+                    Nepali Character Recognition
+                </h1>
+                <p class="subtitle">Nepali Handwritten Script Character and digits Classification</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                        <h3>Upload or Draw a Character</h3>
+                        <p>Drag and drop an image or click to browse</p>
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                        <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                            <i class="fas fa-folder-open"></i>
+                            Choose File
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Drawing Canvas Section -->
+            <section class="canvas-section">
+                <div class="canvas-container">
+                    <h3>Or Draw Here</h3>
+                    <div class="canvas-wrapper">
+                        <canvas id="drawingCanvas" width="300" height="300"></canvas>
+                    </div>
+                    <div class="canvas-controls">
+                        <button class="btn btn-secondary" id="clearCanvas">
+                            <i class="fas fa-eraser"></i>
+                            Clear
+                        </button>
+                        <button class="btn btn-primary" id="predictDrawing">
+                            <i class="fas fa-magic"></i>
+                            Predict
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-container">
+                    <h3>Prediction Results</h3>
+                    
+                    <!-- Main Prediction -->
+                    <div class="main-prediction" id="mainPrediction">
+                        <div class="predicted-character" id="predictedChar">?</div>
+                        <div class="confidence" id="confidence">0%</div>
+                    </div>
+
+                    <!-- Top 5 Predictions -->
+                    <div class="top-predictions">
+                        <h4>Top 5 Predictions</h4>
+                        <div class="predictions-list" id="predictionsList">
+                            <!-- Predictions will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Status Section -->
+            <section class="status-section">
+                <div class="status-container">
+                    <div class="status-item">
+                        <i class="fas fa-server"></i>
+                        <span>Server Status: <span id="serverStatus">Checking...</span></span>
+                    </div>
+                    <div class="status-item">
+                        <i class="fas fa-brain"></i>
+                        <span>Model: <span id="modelStatus">Loading...</span></span>
+                    </div>
+                    <div class="status-item">
+                        <i class="fas fa-list"></i>
+                        <span>Classes: <span id="classCount">0</span></span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Nepali Character Recognition.</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Processing your image...</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
